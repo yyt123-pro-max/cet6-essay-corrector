@@ -60,7 +60,6 @@ DEEPSEEK_API_KEY=sk-xxxxxxxxxxxxxxxx
 Key 在 <https://platform.deepseek.com/api_keys> 申请。也可以直接设置系统环境变量 `DEEPSEEK_API_KEY`。
 
 > 没有配置 Key 也能跑：程序会进入**演示模式**，返回内置的示例批改结果，方便先看界面和交互。
-> `.env` 已写进 `.gitignore`，不会被提交到 GitHub；请不要把 Key 直接写在代码里。
 
 ### 3. 启动
 
@@ -119,33 +118,6 @@ python app.py
 4. **容错**：超时、Key 无效、余额不足、返回格式异常都有对应的中文提示；字段缺失时会做类型收敛，保证前端不崩。
 5. **降级演示**：未配置 Key 时走演示模式，不阻断界面体验。
 
-## 部署到公网（可选）
 
-项目已内置部署配置：`render.yaml`（Render 蓝图）、`Procfile`、`.python-version`（3.10.13），把仓库推上去就能一键部署。
 
-### 方式 A：Render 蓝图（推荐）
 
-1. 代码推到 GitHub 仓库。
-2. 打开 <https://dashboard.render.com/blueprints>，点 **New Blueprint Instance**，选中该仓库。
-3. Render 会自动读取 `render.yaml` 并创建 Web Service，无需手填构建命令。
-4. 在环境变量里填 `DEEPSEEK_API_KEY`（配置里 `sync: false`，表示部署时手动填，不会进仓库）。
-5. 构建完成后拿到形如 `https://cet6-essay-corrector.onrender.com` 的网址，写进作业文档。
-
-### 方式 B：手动创建 Web Service
-
-1. 代码推到 GitHub 仓库。
-2. Render → **New** → **Web Service**，连接该仓库。
-3. Build Command：`pip install -r requirements.txt`；Start Command：`python app.py`。
-4. Environment Variables 里添加 `DEEPSEEK_API_KEY`（平台会注入 `PORT`，程序自动监听 `0.0.0.0`）。
-
-### 注意事项
-
-- 免费实例 15 分钟无访问会休眠，首次打开需要 30–60 秒唤醒。
-- 单次批改 10–30 秒，免费版请求超时 100 秒，够用。
-- 国内访问 Render 偶有波动；若打不开，可换 Railway、Koyeb，或改用国内云（阿里云函数计算、腾讯云 SCF，需要实名与计费配置）。
-
-## 已知限制
-
-- 批改结果由大模型生成，评分只是参考，不能替代老师的正式评分。
-- 只做作文批改，暂不支持图片 OCR、口语评测、历史记录存储。
-- 演示模式返回固定示例结果，与用户实际输入无关，仅用于展示界面。
