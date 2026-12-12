@@ -1,0 +1,18 @@
+# 依赖与虚拟环境
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# 密钥：绝对不能提交
+.env
+
+# 编辑器 / 系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 工具缓存与本地数据库
+.dsh-meow/
