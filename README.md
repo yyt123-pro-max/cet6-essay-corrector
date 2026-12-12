@@ -4,8 +4,6 @@
 
 后端 Flask，批改能力来自 DeepSeek API，前端是单页界面，无需数据库。
 
-![界面预览](docs/preview.png)
-
 ## 功能一览
 
 | 功能 | 说明 |
